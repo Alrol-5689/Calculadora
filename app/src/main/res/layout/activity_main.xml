@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_margin="6dp"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/panel_superior"
+        android:textSize="20sp"
+        tools:text="25/5"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <TextView
+        android:id="@+id/panel_resultado"
+        android:textSize="20sp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/panel_superior"
+        tools:text="5" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layaout_botones"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/panel_resultado">
+
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_back"
+            android:text="A"
+            android:backgroundTint="#BC8B1F"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btn_ac"/>
+
+        <Button
+            android:id="@+id/btn_ac"
+            android:text="AC"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            app:layout_constraintEnd_toStartOf="@+id/btn_porcentaje"
+            app:layout_constraintStart_toEndOf="@+id/btn_back"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Button
+            android:id="@+id/btn_porcentaje"
+            android:text="%"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            app:layout_constraintEnd_toStartOf="@+id/btn_dividir"
+            app:layout_constraintStart_toEndOf="@+id/btn_ac"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Button
+            android:id="@+id/btn_dividir"
+            android:text="/"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            app:layout_constraintStart_toEndOf="@+id/btn_porcentaje"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Button
+            android:id="@+id/btn_7"
+            android:text="7"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            app:layout_constraintTop_toBottomOf="@id/btn_back"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btn_8"/>
+
+        <Button
+            android:id="@+id/btn_8"
+            android:text="8"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            app:layout_constraintStart_toEndOf="@+id/btn_7"
+            app:layout_constraintTop_toBottomOf="@+id/btn_ac"
+            app:layout_constraintEnd_toStartOf="@id/btn_9"/>
+
+        <Button
+            android:id="@+id/btn_9"
+            android:text="9"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            app:layout_constraintStart_toEndOf="@+id/btn_8"
+            app:layout_constraintTop_toBottomOf="@+id/btn_porcentaje"
+            app:layout_constraintEnd_toStartOf="@id/btn_multiplicar"/>
+
+        <Button
+            android:id="@+id/btn_multiplicar"
+            android:text="X"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/btn_9"
+            app:layout_constraintTop_toBottomOf="@+id/btn_porcentaje" />
+
+        <Button
+            android:id="@+id/btn_4"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            android:text="4"
+            app:layout_constraintEnd_toStartOf="@+id/btn_5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btn_7" />
+
+        <Button
+            android:id="@+id/btn_5"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            android:text="5"
+            app:layout_constraintEnd_toStartOf="@+id/btn_6"
+            app:layout_constraintStart_toEndOf="@id/btn_4"
+            app:layout_constraintTop_toBottomOf="@+id/btn_8" />
+
+        <Button
+            android:id="@+id/btn_6"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            android:text="6"
+            app:layout_constraintStart_toEndOf="@id/btn_5"
+            app:layout_constraintEnd_toStartOf="@id/btn_resta"
+            app:layout_constraintTop_toBottomOf="@+id/btn_9" />
+
+        <Button
+            android:id="@+id/btn_resta"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            android:text="-"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/btn_6"
+            app:layout_constraintTop_toBottomOf="@+id/btn_multiplicar" />
+
+        <Button
+            android:id="@+id/btn_1"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            android:text="1"
+            app:layout_constraintEnd_toStartOf="@+id/btn_2"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btn_4" />
+
+        <Button
+            android:id="@+id/btn_2"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            android:text="2"
+            app:layout_constraintStart_toEndOf="@+id/btn_1"
+            app:layout_constraintEnd_toStartOf="@+id/btn_3"
+            app:layout_constraintTop_toBottomOf="@+id/btn_5" />
+
+        <Button
+            android:id="@+id/btn_3"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            android:text="3"
+            app:layout_constraintEnd_toStartOf="@id/btn_sumar"
+            app:layout_constraintStart_toEndOf="@+id/btn_2"
+            app:layout_constraintTop_toBottomOf="@+id/btn_6" />
+
+        <Button
+            android:id="@+id/btn_sumar"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            android:text="+"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/btn_3"
+            app:layout_constraintTop_toBottomOf="@+id/btn_resta" />
+
+        <Button
+            android:id="@+id/btn_cero"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            android:text="0"
+            app:layout_constraintEnd_toEndOf="@+id/btn_2"
+            app:layout_constraintStart_toStartOf="@+id/btn_1"
+            app:layout_constraintTop_toBottomOf="@+id/btn_1" />
+
+        <Button
+            android:id="@+id/btn_punto"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            android:text="."
+            app:layout_constraintEnd_toEndOf="@+id/btn_3"
+            app:layout_constraintStart_toStartOf="@+id/btn_3"
+            app:layout_constraintTop_toBottomOf="@+id/btn_3" />
+
+        <Button
+            android:id="@+id/btn_igual"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_margin="3dp"
+            android:text="="
+            app:layout_constraintEnd_toEndOf="@+id/btn_sumar"
+            app:layout_constraintStart_toStartOf="@+id/btn_sumar"
+            app:layout_constraintTop_toBottomOf="@+id/btn_sumar" />
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
