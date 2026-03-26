@@ -38,30 +38,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun actions() {
 
-        binding.btnMultiply.setOnClickListener {
-            val resultText = binding.panelResultado.text.toString()
-            if(operator.isNotEmpty()){ // no hemos terminado con la operación anterior
-                Snackbar.make(it, "Dale al igual o añade un número", Snackbar.LENGTH_SHORT).show()
-            }else if(firstNumber.isEmpty() && resultText.isBlank()){ // no temeos números con los que operar
-                Snackbar.make(it, "Añade un número primero", Snackbar.LENGTH_SHORT).show()
-            }else if(firstNumber.isEmpty() && resultText.isNotBlank()){ // aprovechamos resultado anteior
-                val reusedResult = resultText.toDoubleOrNull()
-                if(reusedResult == null){
-                    Snackbar.make(it, "El resultado anterior no es válido", Snackbar.LENGTH_SHORT).show()
-                    return@setOnClickListener // salimos del lambda sin salir de actions()
-                }
-                firstNumber = resultText
-                binding.panelSuperior.text = "$firstNumber*"
-                firstNumberAdded = true
-                operator = "*"
-                newOperation = false
-            }else { // hemos escrito números antes de pulsar *
-                binding.panelSuperior.text = "$firstNumber*"
-                firstNumberAdded = true
-                operator = "*"
-                newOperation = false
-            }
-        }
+        binding.btnMultiply.setOnClickListener { selectOperator("*") }
+        binding.btnDividir.setOnClickListener { selectOperator("/") }
+        binding.btnSumar.setOnClickListener { selectOperator("+") }
+        binding.btnPorcentaje.setOnClickListener { selectOperator("%") }
+        binding.btnResta.setOnClickListener { selectOperator("-") }
 
         binding.btnIgual.setOnClickListener {
 
@@ -111,15 +92,69 @@ class MainActivity : AppCompatActivity() {
         }
         binding.btnC.setOnClickListener {
             val currentText = binding.panelSuperior.text.toString()
-            if (currentText.isNotEmpty()) {
+            if (currentText.isEmpty()) return@setOnClickListener
+
+            // Si el último carácter es el operador y no hay segundo número, quitamos operador
+            if (firstNumberAdded && secondNumber.isEmpty() && operator.isNotEmpty()) {
+                // Quitar operador del panel
                 val newText = currentText.dropLast(1)
                 binding.panelSuperior.text = newText
-                if (firstNumberAdded) if (secondNumber.isNotEmpty()) secondNumber = secondNumber.dropLast(1)
-                else if (firstNumber.isNotEmpty()) firstNumber = firstNumber.dropLast(1)
-                // Si no queda nada, preparar nueva operación
-                if (newText.isEmpty()) newOperation = true
+
+                // Volver al estado de primer número
+                operator = ""
+                firstNumberAdded = false
+                newOperation = false
+                return@setOnClickListener
+            }
+
+            // Si estamos en el segundo número
+            if (firstNumberAdded) {
+                if (secondNumber.isNotEmpty()) {
+                    secondNumber = secondNumber.dropLast(1)
+                    binding.panelSuperior.text = currentText.dropLast(1)
+                }
+            } else {
+                // Estamos en el primer número
+                if (firstNumber.isNotEmpty()) {
+                    firstNumber = firstNumber.dropLast(1)
+                    binding.panelSuperior.text = currentText.dropLast(1)
+                }
+            }
+
+            // Si se borra todo
+            if (binding.panelSuperior.text.isEmpty()) {
+                newOperation = true
             }
         }
 
+    }
+    private fun selectOperator(op: String) {
+        val resultText = binding.panelResultado.text.toString()
+
+        if (operator.isNotEmpty()) {
+            Snackbar.make(binding.root, "Dale al igual o añade un número", Snackbar.LENGTH_SHORT).show()
+            return
+        }
+
+        if (firstNumber.isEmpty() && resultText.isBlank()) {
+            if (op == "-") {
+                firstNumber = "-"
+                binding.panelSuperior.text = "-"
+                newOperation = false
+                return
+            }
+
+            Snackbar.make(binding.root, "Añade un número primero", Snackbar.LENGTH_SHORT).show()
+            return
+        }
+
+        if (firstNumber.isEmpty() && resultText.isNotBlank()) {
+            firstNumber = resultText
+        }
+
+        binding.panelSuperior.text = "$firstNumber$op"
+        firstNumberAdded = true
+        operator = op
+        newOperation = false
     }
 }
